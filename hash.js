@@ -26,4 +26,31 @@ class HashMap {
 
         this._hash = (key) => hashFunction(key, this.bucketSize);
     }
+
+    set(key, value) {
+        const bucketIndex = this._hash(key);
+
+        // key 값을 갖는 노드 탐색
+        let node = this.#buckets[bucketIndex];
+        while (node != null) {
+            if (node.key == key) {
+                node.value = value;
+                return;
+            }
+            node = node.next;
+        }
+
+        // key 값을 갖는 노드가 없는 경우
+        const newNode = new Node(key, value);
+        node = newNode;
+
+        // 버킷이 비어있을 경우
+        if (this.#buckets[bucketIndex] == null) {
+            const newNode = new Node(key, value);
+            this.#buckets[bucketIndex] = newNode;
+        } 
+    }
 }
+
+
+
