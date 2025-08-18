@@ -112,6 +112,22 @@ class HashMap {
         this.#count = 0;
         return null;
     }
+
+    has(key) {
+        const bucketIndex = this._hash(key);
+        let node = this.#buckets[bucketIndex];
+
+        // 버킷을 사용중일 경우
+        while (node != null) {
+            if (node.key == key) {
+                return true;
+            }
+            node = node.next;
+        }
+        
+        // key 값을 갖는 노드가 없는 경우
+        return false;
+    }
 }
 
 export { HashMap };
