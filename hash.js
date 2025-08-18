@@ -106,6 +106,12 @@ class HashMap {
     size() {
         return this.#count;
     }
+
+    clear() {
+        this.#buckets = new Array(this.#bucketSize).fill(null);
+        this.#count = 0;
+        return null;
+    }
 }
 
 export { HashMap };
