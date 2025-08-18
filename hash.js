@@ -29,28 +29,28 @@ class HashMap {
 
     set(key, value) {
         const bucketIndex = this._hash(key);
-
+        let node = this.#buckets[bucketIndex];
+        let lastNode = null;
+    
         // 버킷이 비어있을 경우
-        if (this.#buckets[bucketIndex] == null) {
-            const newNode = new Node(key, value);
-            this.#buckets[bucketIndex] = newNode;
+        if (node == null) {
+            this.#buckets[bucketIndex] = new Node(key, value);
             this.#count += 1;
             return;
         } 
 
-        // key 값을 갖는 노드 탐색
-        let node = this.#buckets[bucketIndex];
+        // key 값을 갖는 노드 탐색        
         while (node != null) {
             if (node.key == key) {
                 node.value = value;
                 return;
             }
+            lastNode = node;
             node = node.next;
         }
 
-        // key 값을 갖는 노드가 없는 경우
-        const newNode = new Node(key, value);
-        node = newNode;
+        // key 값을 갖는 노드가 없는 경우 (마지막 노드에 추가)
+        lastNode.next = new Node(key, value);
         this.#count += 1;
     }
 
@@ -104,3 +104,5 @@ class HashMap {
         return this.#count;
     }
 }
+
+export { HashMap };
