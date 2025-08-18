@@ -66,7 +66,32 @@ class HashMap {
         // key 값을 갖는 노드가 없을 경우
         return null;
     }
+
+    delete(key) {
+        const bucketIndex = this._hash(key);
+
+        let node = this.#buckets[bucketIndex];
+        
+        // 버킷이 비어있는 경우
+        if (node == null) return false;
+        
+        // 버킷의 헤드가 key 값을 갖는 경우
+        if (node.key == key) {
+            this.#buckets[bucketIndex] = node.next;
+            return true;
+        } 
+
+        // key 값을 갖는 노드 순회
+        let previousNode = node;
+        node = node.next;
+        while (node != null) {
+            if (node.key == key) {
+                previousNode = node.next;
+            }
+            node = node.next;
+        }
+
+        // key 값을 갖는 노드가 없는 경우
+        return false;
+    }
 }
-
-
-
