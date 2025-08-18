@@ -128,6 +128,24 @@ class HashMap {
         // key 값을 갖는 노드가 없는 경우
         return false;
     }
+
+    keys() {
+        // key 값을 담을 배열 선언
+        const allKeys = new Array(this.#count);
+        let indexToStore = 0;
+        
+        // 순회하며 노드의 키 값을 allKeys에 저장
+        this.#buckets.forEach(bucket => {
+            let node = bucket;
+            while (node) {
+                allKeys[indexToStore] = node.key;
+                node = node.next;
+                indexToStore += 1;
+            }
+        });
+
+        return allKeys;
+    }
 }
 
 export { HashMap };
