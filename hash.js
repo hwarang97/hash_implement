@@ -16,15 +16,16 @@ class Node {
 
 class HashMap {
 
+    #bucketSize;
     #buckets;
     #count;
 
     constructor(bucketSize = 101, hashFunction = defaultHash) {
-        this.bucketSize = bucketSize;
-        this.#buckets = new Array(this.bucketSize).fill(null);
+        this.#bucketSize = bucketSize;
+        this.#buckets = new Array(this.#bucketSize).fill(null);
         this.#count = 0;
 
-        this._hash = (key) => hashFunction(key, this.bucketSize);
+        this._hash = (key) => hashFunction(key, this.#bucketSize);
     }
 
     set(key, value) {
