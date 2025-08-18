@@ -21,7 +21,7 @@ class HashMap {
 
     constructor(bucketSize = 101, hashFunction = defaultHash) {
         this.bucketSize = bucketSize;
-        this.#buckets = new Array(this.bucketSize);
+        this.#buckets = new Array(this.bucketSize).fill(null);
         this.#count = 0;
 
         this._hash = (key) => hashFunction(key, this.bucketSize);
