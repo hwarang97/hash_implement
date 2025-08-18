@@ -1,5 +1,5 @@
-import { describe, test, expect, tobe } from 'vitest';
-import { HashMap } from 'hash.js';
+import { describe, test, expect } from 'vitest';
+import { HashMap } from './hash.js';
 
 
 describe('HashMap', () => {
@@ -14,6 +14,22 @@ describe('HashMap', () => {
         hashMap.set('pear', 5);
 
         expect(hashMap.get('apple')).toBe(10);
+        expect(hashMap.get('pear')).toBe(5);
+    })
+
+    test('같은 버킷에 저장된 노드 중 일부를 제대로 삭제하는지 확인', () => {
+        const mockHash = (key, bucketSize) => 5;
+
+        const hashMap = new HashMap(101, mockHash);
+
+        hashMap.set('apple', 10);
+        hashMap.set('banana', 7);
+        hashMap.set('pear', 5);
+
+        expect(hashMap.delete('banana')).toBe(true)
+
+        expect(hashMap.get('apple')).toBe(10);
+        expect(hashMap.get('banana')).toBe(null);
         expect(hashMap.get('pear')).toBe(5);
     })
 }) 

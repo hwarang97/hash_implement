@@ -90,9 +90,11 @@ class HashMap {
         node = node.next;
         while (node != null) {
             if (node.key == key) {
-                previousNode = node.next;
+                previousNode.next = node.next;
                 this.#count -= 1;
+                return true;
             }
+            previousNode = node;
             node = node.next;
         }
 
