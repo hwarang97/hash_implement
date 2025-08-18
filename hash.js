@@ -50,6 +50,22 @@ class HashMap {
             this.#buckets[bucketIndex] = newNode;
         } 
     }
+
+    get(key) {
+        const bucketIndex = this._hash(key);
+
+        // key 값을 갖는 노드 탐색
+        let node = this.#buckets[bucketIndex];
+        while (node != null) {
+            if (node.key == key) {
+                return node.value;
+            }
+            node = node.next;
+        }
+
+        // key 값을 갖는 노드가 없을 경우
+        return null;
+    }
 }
 
 
