@@ -99,4 +99,8 @@ class HashMap {
         // key 값을 갖는 노드가 없는 경우
         return false;
     }
+
+    size() {
+        return this.#count;
+    }
 }
