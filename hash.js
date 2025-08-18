@@ -30,6 +30,14 @@ class HashMap {
     set(key, value) {
         const bucketIndex = this._hash(key);
 
+        // 버킷이 비어있을 경우
+        if (this.#buckets[bucketIndex] == null) {
+            const newNode = new Node(key, value);
+            this.#buckets[bucketIndex] = newNode;
+            this.#count += 1;
+            return;
+        } 
+
         // key 값을 갖는 노드 탐색
         let node = this.#buckets[bucketIndex];
         while (node != null) {
@@ -43,12 +51,7 @@ class HashMap {
         // key 값을 갖는 노드가 없는 경우
         const newNode = new Node(key, value);
         node = newNode;
-
-        // 버킷이 비어있을 경우
-        if (this.#buckets[bucketIndex] == null) {
-            const newNode = new Node(key, value);
-            this.#buckets[bucketIndex] = newNode;
-        } 
+        this.#count += 1;
     }
 
     get(key) {
@@ -78,6 +81,7 @@ class HashMap {
         // 버킷의 헤드가 key 값을 갖는 경우
         if (node.key == key) {
             this.#buckets[bucketIndex] = node.next;
+            this.#count -= 1;
             return true;
         } 
 
@@ -87,6 +91,7 @@ class HashMap {
         while (node != null) {
             if (node.key == key) {
                 previousNode = node.next;
+                this.#count -= 1;
             }
             node = node.next;
         }
