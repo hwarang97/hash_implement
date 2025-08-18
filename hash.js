@@ -1,6 +1,6 @@
 function defaultHash(key, primeNumber = 31, bucketSize= 101) {
     let hashCode = 0;
-    for (i = 0; i < key.length; i++) {
+    for (let i = 0; i < key.length; i++) {
         hashCode += primeNumber**i + key.charCodeAt(i)
     }
     return hashCode % bucketSize;
