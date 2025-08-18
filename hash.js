@@ -146,6 +146,23 @@ class HashMap {
 
         return allKeys;
     }
+
+    values() {
+        const allValues = new Array(this.#count);
+        let indexToStore = 0;
+
+        // 순회하며 노드의 value 값을 allValue에 저장
+        this.#buckets.forEach(bucket => {
+            let node = bucket;
+            while (node) {
+                allValues[indexToStore] = node.value;
+                node = node.next;
+                indexToStore += 1;
+            }
+        });
+
+        return allValues;
+    }
 }
 
 export { HashMap };
